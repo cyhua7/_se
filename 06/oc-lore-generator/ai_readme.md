@@ -2,7 +2,7 @@
 
 輸入靈感關鍵字與多選風格標籤，一鍵透過 **Gemini API** 生成流暢的繁體中文原創角色（OC）背景故事與英文繪圖 Prompt，支援「AI 即時生成立繪」與「本地上傳立繪」雙模式預覽，並內建瀏覽器 `localStorage` **歷史角色牆** 與一鍵 **Markdown 匯出** 功能。
 
-*(請將你的成果截圖放入 `screenshots/` 資料夾，並修改上方圖片路徑)*
+
 
 ## ✨ 功能特色
 
@@ -88,6 +88,7 @@ uvicorn main:app --reload --port 8000
 * **Build Command**：`pip install -r requirements.txt`
 * **Start Command**：`uvicorn main:app --host 0.0.0.0 --port $PORT`
 * **Environment Variables**：於平台後台手動新增 `GEMINI_API_KEY` 與 `GEMINI_MODEL`（`gemini-3.5-flash-lite`）。
+* **Link**：https://oc-lore-generator.onrender.com/
 
 > *提示：Render 免費方案在閒置一段時間後會進入休眠，初次喚醒約需 30～50 秒。*
 
