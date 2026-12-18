@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>陳宥驊 · 軟體工程作品集</title>
+<style>
+:root {
+  --bg: #0a0f1e;
+  --panel: #121a30;
+  --panel-hover: #18223d;
+  --text: #e9eefc;
+  --muted: #a3b0ce;
+  --accent: #7c9cff;
+  --accent-2: #46d8c2;
+  --border: rgba(255, 255, 255, 0.09);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background:
+    radial-gradient(900px 500px at 15% -10%, rgba(124, 156, 255, 0.18), transparent 70%),
+    radial-gradient(800px 500px at 90% 0%, rgba(70, 216, 194, 0.12), transparent 70%),
+    var(--bg);
+  color: var(--text);
+  font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", system-ui, sans-serif;
+  line-height: 1.65;
+  min-height: 100vh;
+}
+a { color: inherit; }
+.wrap { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  border-bottom: 1px solid var(--border);
+  background: rgba(10, 15, 30, 0.82);
+  backdrop-filter: blur(14px);
+}
+.site-header .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 0;
+}
+.brand { font-weight: 700; letter-spacing: 0.02em; }
+.brand span { color: var(--accent); }
+.header-link {
+  font-size: 0.9rem;
+  color: var(--muted);
+  text-decoration: none;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 6px 14px;
+  transition: color 0.2s, border-color 0.2s;
+}
+.header-link:hover { color: var(--text); border-color: var(--accent); }
+.hero { padding: 76px 0 44px; }
+.eyebrow {
+  display: inline-block;
+  font-size: 0.82rem;
+  letter-spacing: 0.18em;
+  color: var(--accent-2);
+  margin-bottom: 18px;
+}
+h1 {
+  margin: 0 0 16px;
+  font-size: clamp(2.2rem, 5.4vw, 4rem);
+  line-height: 1.15;
+}
+h1 em {
+  font-style: normal;
+  background: linear-gradient(100deg, var(--accent), var(--accent-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.lead { max-width: 720px; color: var(--muted); font-size: 1.05rem; margin: 0; }
+.meta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+.meta span {
+  font-size: 0.85rem;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 999px;
+  padding: 5px 12px;
+}
+.stats { display: flex; flex-wrap: wrap; gap: 36px; margin-top: 40px; }
+.stat strong { display: block; font-size: 1.9rem; line-height: 1.2; }
+.stat span { font-size: 0.85rem; color: var(--muted); }
+.section-head {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+}
+h2 { margin: 0; font-size: 1.5rem; }
+.count { color: var(--muted); font-size: 0.9rem; }
+.controls { margin-bottom: 28px; }
+.search {
+  width: 100%;
+  max-width: 420px;
+  padding: 11px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.95rem;
+  outline: none;
+}
+.search:focus { border-color: var(--accent); }
+.search::placeholder { color: #7886a8; }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.filter {
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.88rem;
+  color: var(--muted);
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 7px 15px;
+  transition: all 0.2s;
+}
+.filter:hover { color: var(--text); border-color: var(--accent); }
+.filter[aria-pressed="true"] {
+  color: #0a0f1e;
+  background: var(--accent);
+  border-color: var(--accent);
+  font-weight: 600;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 20px;
+  padding-bottom: 80px;
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 24px;
+  transition: transform 0.2s, border-color 0.2s, background 0.2s;
+}
+.card:hover {
+  transform: translateY(-4px);
+  background: var(--panel-hover);
+  border-color: rgba(124, 156, 255, 0.45);
+}
+.card[hidden] { display: none; }
+.card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.index {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+}
+.status {
+  font-size: 0.72rem;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(70, 216, 194, 0.35);
+  color: var(--accent-2);
+}
+.status.plan { border-color: rgba(255, 190, 110, 0.4); color: #ffbe6e; }
+.card h3 { margin: 0 0 6px; font-size: 1.2rem; }
+.subtitle { color: var(--muted); font-size: 0.88rem; margin: 0 0 12px; }
+.desc { font-size: 0.94rem; margin: 0 0 16px; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+.tag {
+  font-size: 0.73rem;
+  color: #b8c6ea;
+  background: rgba(124, 156, 255, 0.1);
+  border-radius: 6px;
+  padding: 3px 8px;
+}
+.points { margin: 0 0 20px; padding: 0; list-style: none; font-size: 0.88rem; color: var(--muted); }
+.points li { position: relative; padding-left: 16px; margin-bottom: 5px; }
+.points li::before { content: "-"; position: absolute; left: 0; color: var(--accent-2); }
+.links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
+.link {
+  font-size: 0.82rem;
+  text-decoration: none;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  transition: all 0.2s;
+}
+.link:hover { color: var(--text); border-color: var(--accent); }
+.link.primary { color: #0a0f1e; background: var(--accent); border-color: var(--accent); font-weight: 600; }
+.link.primary:hover { background: #96afff; color: #0a0f1e; }
+.site-footer {
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.88rem;
+  padding: 26px 0 40px;
+}
+.site-footer a { color: var(--accent); text-decoration: none; }
+.empty { color: var(--muted); padding: 30px 0; }
+@media (max-width: 640px) {
+  .hero { padding-top: 48px; }
+  .stats { gap: 22px; }
+  .grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <div class="brand">陳宥驊 <span>/ Portfolio</span></div>
+    <a class="header-link" href="https://github.com/cyhua7/_se" target="_blank" rel="noopener">GitHub repositories</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero wrap">
+    <span class="eyebrow">115 學年上學期 · 現代軟體工程</span>
+    <h1>從工具程式到 <em>雲端與 AI</em><br>的實作作品集</h1>
+    <p class="lead">課堂作業與自主專案的完整紀錄：CLI 工具、Web 系統、容器化部署、自動化測試、Cloudflare 全端應用，以及 LLM Agent 與形式化證明的實驗。</p>
+    <div class="meta">
+      <span>陳宥驊</span>
+      <span>111410522</span>
+      <span>金門大學資訊工程系</span>
+    </div>
+    <div class="stats">
+      <div class="stat"><strong>11</strong><span>件作品</span></div>
+      <div class="stat"><strong>5</strong><span>類主題</span></div>
+      <div class="stat"><strong>2</strong><span>個線上服務</span></div>
+    </div>
+  </section>
+
+  <section class="wrap" id="works">
+    <div class="section-head">
+      <h2>作品一覽</h2>
+      <div class="count" id="count">顯示 11 / 11 件作品</div>
+    </div>
+    <div class="controls">
+      <input class="search" id="search" type="search" placeholder="搜尋作品、技術或關鍵字…" aria-label="搜尋作品">
+      <div class="filters" id="filters" role="group" aria-label="依類別篩選">
+        <button class="filter" type="button" data-filter="all" aria-pressed="true">全部</button>
+        <button class="filter" type="button" data-filter="tool" aria-pressed="false">工具程式</button>
+        <button class="filter" type="button" data-filter="web" aria-pressed="false">Web 應用</button>
+        <button class="filter" type="button" data-filter="cloud" aria-pressed="false">雲端與部署</button>
+        <button class="filter" type="button" data-filter="ai" aria-pressed="false">AI 實驗</button>
+        <button class="filter" type="button" data-filter="learn" aria-pressed="false">學習紀錄</button>
+      </div>
+    </div>
+
+    <div class="grid" id="grid">
+      <article class="card" data-category="tool">
+        <div class="card-top"><span class="index">01 / TOOL</span><span class="status">已實作</span></div>
+        <h3>mycurl</h3>
+        <p class="subtitle">自製 HTTP 用戶端</p>
+        <p class="desc">以 Python 實作的 curl 風格 CLI，把日常需要的請求選項打包成一致的操作介面。</p>
+        <div class="tags"><span class="tag">Python</span><span class="tag">requests</span><span class="tag">click</span><span class="tag">CLI</span></div>
+        <ul class="points">
+          <li>支援 GET、POST、PUT、DELETE、PATCH、HEAD、OPTIONS</li>
+          <li>自訂標頭、JSON／表單資料、Cookie、Basic Auth、Proxy、檔案上傳</li>
+          <li>TLS 選項（-k、--legacy）與 unittest 測試</li>
+        </ul>
+        <div class="links">
+          <a class="link primary" href="https://github.com/cyhua7/_se/tree/main/01_curl" target="_blank" rel="noopener">原始碼</a>
+          <a class="link" href="01_curl/README.md">README</a>
+        </div>
+      </article>
+
+      <article class="card" data-category="web">
+        <div class="card-top"><span class="index">02 / WEB</span><span class="status">已實作</span></div>
+        <h3>校務系統模擬</h3>
+        <p class="subtitle">金門大學校務系統（簡易版）</p>
+        <p class="desc">以 Express + JSON 模擬學生常用的校務流程，所有資料皆為教學用假資料。</p>
+        <div class="tags"><span class="tag">Node.js</span><span class="tag">Express</span><span class="tag">JSON</span><span class="tag">HTML/CSS/JS</span></div>
+        <ul class="points">
+          <li>登入保護、個人資料、成績、課表、選課、畢業學分、公告</li>
+          <li>前後端分離的靜態頁面與 REST API</li>
+          <li>測試帳號 A10955001 / 123456</li>
+        </ul>
+        <div class="links">
+          <a class="link primary" href="https://github.com/cyhua7/_se/tree/main/02_school" target="_blank" rel="noopener">原始碼</a>
+          <a class="link" href="02_school/README.md">README</a>
+        </div>
+      </article>
+
+      <article class="card" data-category="tool">
+        <div class="card-top"><span class="index">03 / TOOL</span><span class="status">已實作</span></div>
+        <h3>重複檔案與大檔案清理助手</h3>
+        <p class="subtitle">Windows 桌面工具</p>
+        <p class="desc">找出佔空間的大檔案與內容完全相同的重複檔案，勾選後安全地移到資源回收筒。</p>
+        <div class="tags"><span class="tag">Python</span><span class="tag">Tkinter</span><span class="tag">hashlib</span><span class="tag">threading</span></div>
+        <ul class="points">
+          <li>先依大小分組，再對同大小檔案算 MD5，減少不必要的讀取</li>
+          <li>背景執行緒掃描，主執行緒以 after() 更新 GUI</li>
+          <li>呼叫 SHFileOperationW + FOF_ALLOWUNDO，刪除可還原</li>
+        </ul>
+        <div class="links">
+          <a class="link primary" href="https://github.com/cyhua7/_se/tree/main/03_dup_cleaner" target="_blank" rel="noopener">原始碼</a>
+          <a class="link" href="03_dup_cleaner/README.md">README</a>
+        </div>
+      </article>
+
+      <article class="card" data-category="cloud">
+        <div class="card-top"><span class="index">04 / CLOUD</span><span class="status">已實作</span></div>
+        <h3>Docker 微服務建置</h3>
+        <p class="subtitle">Nginx + FastAPI + PostgreSQL</p>
+        <p class="desc">用 Docker Compose 建立三容器架構，並記錄實際踩過的環境與代理問題。</p>
+        <div class="tags"><span class="tag">Docker Compose</span><span class="tag">Nginx</span><span class="tag">FastAPI</span><span class="tag">PostgreSQL</span></div>
+        <ul class="points">
+          <li>Nginx 對外監聽 80 並反向代理 /api/，API 文件在 /api/docs</li>
+          <li>PostgreSQL 以 Volume postgres_data 持久化資料</li>
+          <li>記錄 Windows 權限指令、Volume 掛載衝突、Swagger 404 排除過程</li>
+        </ul>
+        <div class="links">
+          <a class="link primary" href="https://github.com/cyhua7/_se/tree/main/04_docker" target="_blank" rel="noopener">原始碼</a>
+          <a class="link" href="04_docker/app/app/README.md">README</a>
+        </div>
+      </article>
+
+      <article class="card" data-category="web">
+        <div class="card-top"><span class="index">05 / WEB</span><span class="status">已實作</span></div>
+        <h3>猜數字遊戲與自動化測試</h3>
+        <p class="subtitle">三層測試架構示範</p>
+        <p class="desc">一個可玩的猜數字 Web 遊戲，同時展示單元、API 與端到端測試如何分工。</p>
+        <div class="tags"><span class="tag">Node.js</span><span class="tag">Jest</span><span class="tag">Supertest</span><span class="tag">Playwright</span></div>
+        <ul class="points">
+          <li>1～100 隨機答案、範圍提示、已猜次數與新遊戲重置</li>
+          <li>E2E 固定 Math.random 為 0.42，讓答案穩定為 43</li>
+          <li>npm test 依序執行 unit、api、e2e 全套測試</li>
+        </ul>
+        <div class="links">
+          <a class="link primary" href="https://github.com/cyhua7/_se/tree/main/05_test" target="_blank" rel="noopener">原始碼</a>
+          <a class="link" href="05_test/README.md">README</a>
+        </div>
+      </article>
+
+      <article class="card" data-category="ai">
+        <div class="card-top"><span class="index">06 / AI</span><span class="status">已部署</span></div>
+        <h3>OC Lore Studio</h3>
+        <p class="subtitle">原創角色設定集生成器</p>
+        <p class="desc">輸入靈感關鍵字與風格標籤，一鍵產生繁中角色背景故事與英文繪圖 Prompt。</p>
+        <div class="tags"><span class="tag">FastAPI</span><span class="tag">Gemini API</span><span class="tag">Jinja2</span><span class="tag">Pollinations.ai</span><span class="tag">Render</span></div>
+        <ul class="points">
+          <li>16 種風格標籤可多選混搭，也支援自訂風格</li>
+          <li>API 重試、備援模型切換與離線 Mock 降級</li>
+          <li>AI 立繪／本地上傳雙模式、localStorage 角色牆、Markdown 匯出</li>
+        </ul>
+        <div class="links">
+          <a class="link primary" href="https://oc-lore-generator.onrender.com/" target="_blank" rel="noopener">線上演示</a>
+          <a class="link" href="https://github.com/cyhua7/_se/tree/main/06/oc-lore-generator" target="_blank" rel="noopener">原始碼</a>
+          <a class="link" href="06/oc-lore-generator/ai_readme.md">README</a>
+        </div>
+      </article>
+
+      <article class="card" data-category="cloud">
+        <div class="card-top"><span class="index">07 / CLOUD</span><span class="status">已部署</span></div>
+        <h3>Bookmark Vault</h3>
+        <p class="subtitle">Cloudflare 稍後閱讀收藏夾</p>
+        <p class="desc">貼上網址就自動抓取 metadata、產生 AI 摘要與標籤，並快取封面圖的個人書籤應用。</p>
+        <div class="tags"><span class="tag">Cloudflare Workers</span><span class="tag">D1</span><span class="tag">KV</span><span class="tag">Workers AI</span></div>
+        <ul class="points">
+          <li>自動解析 og:title、描述、站名與 Open Graph 封面</li>
+          <li>Workers AI 失敗時降級為本地關鍵字推導標籤</li>
+          <li>搜尋、標籤篩選、已讀／收藏切換與重新摘要</li>
+        </ul>
+        <div class="links">
+          <a class="link primary" href="https://bookmark-vault.cyhua7.workers.dev" target="_blank" rel="noopener">線上演示</a>
+          <a class="link" href="https://github.com/cyhua7/_se/tree/main/07_AC" target="_blank" rel="noopener">原始碼</a>
+          <a class="link" href="07_AC/README.md">README</a>
+        </div>
+      </article>
+
+      <article class="card" data-category="cloud">
+        <div class="card-top"><span class="index">08 / CLOUD</span><span class="status">已發布</span></div>
+        <h3>@cyhua7/bookmark-vault</h3>
+        <p class="subtitle">CLI 專案模板套件</p>
+        <p class="desc">把稍後閱讀收藏夾打包成 npm CLI，一行指令產生具身份驗證與使用者隔離的專案。</p>
+        <div class="tags"><span class="tag">npm CLI</span><span class="tag">Web Crypto</span><span class="tag">Cloudflare</span><span class="tag">Workers</span></div>
+        <ul class="points">
+          <li>PBKDF2-SHA256（100,000 次）加鹽雜湊，Session 存 D1</li>
+          <li>HttpOnly / SameSite=Lax cookie，收藏以 user_id 隔離</li>
+          <li>抓取外部網址前阻擋私有 IP，避免 SSRF</li>
+        </ul>
+        <div class="links">
+          <a class="link primary" href="https://github.com/cyhua7/_se/tree/main/08_package" target="_blank" rel="noopener">原始碼</a>
+          <a class="link" href="08_package/README.md">README</a>
+        </div>
+      </article>
+
+      <article class="card" data-category="tool">
+        <div class="card-top"><span class="index">09 / TOOL</span><span class="status plan">規劃中</span></div>
+        <h3>ETF 現金流與再平衡管家</h3>
+        <p class="subtitle">台股 ETF 個人紀錄工具</p>
+        <p class="desc">以手動輸入為主的資料管理工具，計算每月配息現金流，並在配置偏離目標時提醒。</p>
+        <div class="tags"><span class="tag">FastAPI（規劃）</span><span class="tag">SQLite（規劃）</span><span class="tag">CSV</span></div>
+        <ul class="points">
+          <li>持有明細與除息日以 CSV 維護，資料完全由自己掌握</li>
+          <li>股數 × 每股配息，依除息日歸入月度現金流日曆</li>
+          <li>不連券商、不下單，偏離超過 5% 才顯示提醒</li>
+        </ul>
+        <div class="links">
+          <a class="link primary" href="https://github.com/cyhua7/_se/tree/main/09_" target="_blank" rel="noopener">原始碼</a>
+          <a class="link" href="09_/README.md">README</a>
+        </div>
+      </article>
+
+      <article class="card" data-category="ai">
+        <div class="card-top"><span class="index">10 / AI</span><span class="status">已實作</span></div>
+        <h3>Gemini Agent 迴圈</h3>
+        <p class="subtitle">Tool Calling 最小範例</p>
+        <p class="desc">模型負責決定用哪個工具，Python 負責真正執行，再把結果回灌成下一輪推理的輸入。</p>
+        <div class="tags"><span class="tag">Python</span><span class="tag">google-genai</span><span class="tag">Tool Calling</span><span class="tag">ast</span></div>
+        <ul class="points">
+          <li>完整的「思考 → 行動 → 觀察」迴圈與 max_steps 終止條件</li>
+          <li>15 秒逾時、指數重試、404 換模型與離線模擬模式</li>
+          <li>數學工具改用 ast 白名單，不以 eval 執行任意字串</li>
+        </ul>
+        <div class="links">
+          <a class="link primary" href="https://github.com/cyhua7/_se/tree/main/10_gemini-agent" target="_blank" rel="noopener">原始碼</a>
+          <a class="link" href="10_gemini-agent/README.md">README</a>
+        </div>
+      </article>
+
+      <article class="card" data-category="learn">
+        <div class="card-top"><span class="index">11 / LEARN</span><span class="status">學習紀錄</span></div>
+        <h3>Lean 形式化證明</h3>
+        <p class="subtitle">命題邏輯入門</p>
+        <p class="desc">把邏輯命題寫成 Lean 定理，逐步理解如何讓系統檢查每一個推理步驟。</p>
+        <div class="tags"><span class="tag">Lean</span><span class="tag">形式化證明</span><span class="tag">命題邏輯</span></div>
+        <ul class="points">
+          <li>證明合取交換律 P ∧ Q → Q ∧ P</li>
+          <li>拆解 intro、constructor、exact 對應的推理意義</li>
+          <li>以 no goals 判斷證明是否真正完成</li>
+        </ul>
+        <div class="links">
+          <a class="link primary" href="https://github.com/cyhua7/_se/tree/main/11_lean" target="_blank" rel="noopener">原始碼</a>
+          <a class="link" href="11_lean/README.md">README</a>
+        </div>
+      </article>
+    </div>
+    <p class="empty" id="empty" hidden>沒有符合條件的作品。</p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    完整作業統整：<a href="final.md">final.md</a> · 繳交進度：<a href="mid.md">mid.md</a> · 專案儲存庫：<a href="https://github.com/cyhua7/_se" target="_blank" rel="noopener">github.com/cyhua7/_se</a>
+  </div>
+</footer>
+
+<script>
+const cards = Array.from(document.querySelectorAll('.card'));
+const search = document.getElementById('search');
+const filters = document.getElementById('filters');
+const count = document.getElementById('count');
+const empty = document.getElementById('empty');
+let active = 'all';
+
+cards.forEach(card => {
+  card.dataset.search = card.textContent.toLowerCase();
+});
+
+function apply() {
+  const term = search.value.trim().toLowerCase();
+  let visible = 0;
+  cards.forEach(card => {
+    const matchCategory = active === 'all' || card.dataset.category === active;
+    const matchTerm = !term || card.dataset.search.includes(term);
+    const show = matchCategory && matchTerm;
+    card.hidden = !show;
+    if (show) visible++;
+  });
+  count.textContent = '顯示 ' + visible + ' / ' + cards.length + ' 件作品';
+  empty.hidden = visible !== 0;
+}
+
+filters.addEventListener('click', event => {
+  const button = event.target.closest('.filter');
+  if (!button) return;
+  active = button.dataset.filter;
+  document.querySelectorAll('.filter').forEach(item => {
+    item.setAttribute('aria-pressed', String(item === button));
+  });
+  apply();
+});
+
+search.addEventListener('input', apply);
+</script>
+</body>
+</html>
