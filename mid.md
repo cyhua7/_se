@@ -9,4 +9,4 @@
 | 5 | 放假 |
 | 6 |  Docker 使用 | 是 | | | [04](https://github.com/cyhua7/_se/tree/main/04_docker)|
 | 7 | 網站應用+測試 | 是 | | | [05](https://github.com/cyhua7/_se/tree/main/05_test) |
-| 8 | 有價值的專案程式 | 是 | | | [06](https://github.com/cyhua7/_se/tree/main/06_project)|
+| 8 | 有價值的專案程式 | 是 | | | [06](https://github.com/cyhua7/_se/tree/main/06/oc-lore-generator)|
